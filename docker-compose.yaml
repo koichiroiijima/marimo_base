@@ -15,6 +15,7 @@ services:
     stdin_open: true
     tty: true
     restart: unless-stopped
+    user: "appuser:appuser"
     environment:
       - PYTHONUNBUFFERED=1
     volumes:

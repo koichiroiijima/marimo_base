@@ -16,8 +16,22 @@ LABEL \
 COPY requirements.txt /home/${USERNAME}/opt/requirements.txt
 
 USER ${USERNAME}
+ENV USERNAME=${USERNAME}
+ENV PATH=/home/${USERNAME}/.nvm/versions/node/v24.12.0/bin:${PATH}
 WORKDIR /home/${USERNAME}/opt/
 RUN set -ex \
+    && \
+    # Install nvm dependencies
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash \
+    && \
+    # Load nvm
+    \. "$HOME/.nvm/nvm.sh" \
+    && \
+    # Download and install Node.js:
+    nvm install 24.12.0 \
+    && \
+    node -v \
+    || true \
     && \
     uv pip install -U -r requirements.txt \
     && \
