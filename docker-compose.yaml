@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  marimo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        IMAGE_NAME: marimo_base
+        IMAGE_VERSION: "0.1.0"
+        USER_ID: 1000
+        GROUP_ID: 1000
+    image: marimo_base:latest
+    container_name: marimo
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./:/home/appuser/workspace
+    working_dir: /home/appuser/workspace
+    ports:
+      - "8888:8888"
+    command: ["marimo", "edit", "--host=0.0.0.0", "--port=8888", "--no-token", "--headless"]
